@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Avaliação personalizada · PÁRIS CLINICS</title>
+<meta name="description" content="Avaliação personalizada na PÁRIS CLINICS, Amoreiras, Lisboa. Responda a algumas perguntas rápidas e a nossa equipa contacta-a para marcar.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6EFEA">
+<link rel="icon" href="favicon.png">
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/italiana.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Italiana";src:url(fonts/italiana.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Jost";src:url(fonts/jost.woff2) format("woff2");font-weight:300 500;font-display:swap}
+:root{
+  --bg:#F6EFEA; --nude:#DEC8BA; --nude-2:#EADBD0; --card:#FFFDFB;
+  --ink:#1B1714; --ink-2:#5E5249; --gold:#A8844F; --gold-2:#8C6C3C;
+  --line:rgba(27,23,20,.12); --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;color:var(--ink);
+  background:var(--bg);background-image:radial-gradient(120% 60% at 50% -10%,#fff 0%,rgba(255,255,255,0) 60%),linear-gradient(180deg,var(--bg) 0%,var(--nude-2) 100%);
+  background-attachment:fixed;-webkit-font-smoothing:antialiased;line-height:1.5}
+button,input{font:inherit;color:inherit}
+.wrap{min-height:100%;max-width:560px;margin:0 auto;padding:20px 20px calc(32px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:center;position:relative;height:56px}
+header img{height:34px;width:auto}
+.back{position:absolute;left:-6px;top:50%;transform:translateY(-50%);background:none;border:0;padding:10px;cursor:pointer;color:var(--ink-2);display:none;font-size:14px;letter-spacing:.04em}
+.back.show{display:block}
+.progress{height:2px;background:var(--line);border-radius:2px;margin:10px 0 6px;overflow:hidden;visibility:hidden}
+.progress.show{visibility:visible}
+.progress i{display:block;height:100%;width:0;background:var(--gold);transition:width .35s ease}
+.count{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);min-height:18px;visibility:hidden}
+.count.show{visibility:visible}
+main{flex:1;position:relative}
+.step{display:none;animation:in .35s ease both}
+.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2);margin:34px 0 14px}
+h1{font-family:"Italiana",serif;font-weight:400;font-size:40px;line-height:1.08;letter-spacing:.01em;margin-bottom:18px}
+h2{font-family:"Italiana",serif;font-weight:400;font-size:30px;line-height:1.15;margin:18px 0 22px}
+.lead{font-size:17px;color:var(--ink-2);font-weight:300;margin-bottom:26px}
+.note{font-size:14px;color:var(--ink-2);font-weight:300;margin:-10px 0 20px}
+.pillars{list-style:none;border-top:1px solid var(--line);margin:6px 0 30px}
+.pillars li{display:flex;gap:14px;align-items:baseline;padding:14px 2px;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-2);font-weight:300}
+.pillars b{font-family:"Italiana",serif;font-weight:400;color:var(--gold-2);font-size:18px;min-width:22px}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:18px 24px;background:var(--ink);color:#fff;font-size:15px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:transform .15s ease,background .2s ease;text-align:center;text-decoration:none}
+.btn:hover{background:#000}
+.btn:active{transform:scale(.985)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.wa{background:#1F7A4D}
+.btn.wa:hover{background:#196640}
+.small{font-size:13px;color:var(--ink-2);text-align:center;margin-top:14px;font-weight:300}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:17px 18px;cursor:pointer;font-size:16px;transition:border-color .15s ease,box-shadow .15s ease,background .15s ease}
+.opt:hover{border-color:var(--gold)}
+.opt .dot{flex:0 0 18px;height:18px;border-radius:50%;border:1px solid rgba(27,23,20,.35);position:relative}
+.opt.sel{border-color:var(--gold);background:#FFF8F1;box-shadow:0 0 0 1px var(--gold) inset}
+.opt.sel .dot{border-color:var(--gold)}
+.opt.sel .dot:after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--gold)}
+.opt small{display:block;font-size:13px;color:var(--ink-2);font-weight:300;margin-top:2px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin-bottom:6px}
+.field label em{font-style:normal;text-transform:none;letter-spacing:0;color:#8b7f76}
+.field input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px;font-size:16px;outline:none;transition:border-color .15s ease}
+.field input:focus{border-color:var(--gold)}
+.field.err input{border-color:#B3261E}
+.field .msg{display:none;font-size:13px;color:#B3261E;margin-top:5px}
+.field.err .msg{display:block}
+.tel{display:flex;gap:8px}
+.tel span{flex:0 0 auto;display:flex;align-items:center;padding:0 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);font-size:16px;color:var(--ink-2)}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--ink-2);margin:18px 0 22px;cursor:pointer;line-height:1.45}
+.check input{flex:0 0 20px;width:20px;height:20px;margin-top:1px;accent-color:var(--ink)}
+.check.err{color:#B3261E}
+a{color:var(--ink)}
+.link{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;font-size:inherit;color:inherit}
+.thanks{text-align:center;padding-top:30px}
+.thanks .mark{width:64px;height:64px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:20px auto 6px;color:var(--gold-2);font-size:28px}
+.thanks .lead{margin-bottom:30px}
+footer{margin-top:36px;font-size:12px;color:#8b7f76;text-align:center;line-height:1.7}
+footer .link{color:#8b7f76}
+/* cookies */
+.cookies{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:536px;margin:0 auto;background:#1B1714;color:#EFE6DF;border-radius:16px;padding:16px 16px 14px;font-size:13.5px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;z-index:20}
+.cookies.show{display:block}
+.cookies .row{display:flex;gap:8px;margin-top:12px}
+.cookies button{flex:1;border-radius:999px;padding:11px 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border:1px solid rgba(239,230,223,.35);background:transparent;color:#EFE6DF}
+.cookies button.ok{background:#EFE6DF;color:#1B1714;border-color:#EFE6DF}
+.cookies .link{color:#EFE6DF}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(27,23,20,.55);display:none;align-items:flex-end;justify-content:center;z-index:30}
+.modal.show{display:flex}
+.modal .box{background:var(--card);width:100%;max-width:600px;max-height:86vh;overflow:auto;border-radius:18px 18px 0 0;padding:26px 22px calc(26px + env(safe-area-inset-bottom))}
+.modal h3{font-family:"Italiana",serif;font-weight:400;font-size:26px;margin-bottom:12px}
+.modal h4{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2);margin:16px 0 4px;font-weight:500}
+.modal p{font-size:14.5px;color:var(--ink-2);font-weight:300}
+.modal .btn{margin-top:22px}
+.cookies{padding:12px 14px 12px;font-size:13px}
+.cookies .row{margin-top:10px}
+.cookies .row button{padding:10px 12px}
+.cookies .link{border:0;background:none;padding:0;flex:none;letter-spacing:0;text-transform:none;font-size:inherit;border-radius:0}
+body.has-ck .wrap{padding-bottom:170px}
+.debug{position:fixed;top:6px;left:6px;max-width:230px;max-height:22vh;overflow:auto;background:#fffbe6;border:1px solid #e0c060;border-radius:8px;font:10.5px/1.35 ui-monospace,monospace;padding:5px 8px;z-index:40;display:none;pointer-events:none;opacity:.88}
+.debug.show{display:block}
+@media (min-width:700px){h1{font-size:48px}h2{font-size:34px}.wrap{padding-top:36px}}
+@media (prefers-reduced-motion:reduce){.step{animation:none}.progress i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <button class="back" id="back" type="button" aria-label="Voltar">&larr; Voltar</button>
+    <img src="logo.png" alt="PÁRIS CLINICS" width="81" height="34">
+  </header>
+  <div class="progress" id="progress"><i id="bar"></i></div>
+  <div class="count" id="count"></div>
+
+  <main id="app">
+    <!-- 0 · intro -->
+    <section class="step on" data-step="0">
+      <p class="eyebrow">Amoreiras · Lisboa</p>
+      <h1>Avaliação personalizada na PÁRIS&nbsp;CLINICS</h1>
+      <p class="lead">Responda a algumas perguntas rápidas e a nossa equipa contacta-a para marcar.</p>
+      <ul class="pillars">
+        <li><b>i</b>Um plano feito para a sua pele, definido na avaliação individual</li>
+        <li><b>ii</b>Tecnologia e acompanhamento próximo da nossa equipa</li>
+        <li><b>iii</b>Espaço reservado e discreto nas Amoreiras</li>
+      </ul>
+      <button class="btn" type="button" id="start">Começar</button>
+      <p class="small">Demora menos de 1 minuto.</p>
+    </section>
+    <!-- 1..7 · perguntas (geradas) -->
+    <!-- 8 · contacto -->
+    <section class="step" data-step="8">
+      <h2>Para onde lhe enviamos a marcação?</h2>
+      <p class="note">A nossa equipa vai contactá-la por WhatsApp.</p>
+      <form id="form" novalidate autocomplete="on">
+        <div class="field" id="f-nome">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" required maxlength="80">
+          <div class="msg">Indique o seu nome.</div>
+        </div>
+        <div class="field" id="f-tel">
+          <label for="tel">Telemóvel com WhatsApp</label>
+          <div class="tel"><span>+351</span><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" required maxlength="20" placeholder="912 345 678"></div>
+          <div class="msg">Indique um telemóvel válido (9 dígitos, ou o indicativo do país com +).</div>
+        </div>
+        <div class="field" id="f-email">
+          <label for="email">Email <em>(opcional)</em></label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="120">
+          <div class="msg">Verifique o email.</div>
+        </div>
+        <label class="check" id="f-ok">
+          <input type="checkbox" id="ok" required>
+          <span>Aceito ser contactada pela PÁRIS CLINICS por telefone ou WhatsApp sobre a minha avaliação. <button type="button" class="link" data-open="privacy">Política de privacidade</button></span>
+        </label>
+        <button class="btn" type="submit" id="send">Pedir a minha avaliação</button>
+      </form>
+    </section>
+    <!-- 9 · obrigada -->
+    <section class="step thanks" data-step="9">
+      <div class="mark">&#10003;</div>
+      <h2 id="thx-title">Obrigada!</h2>
+      <p class="lead">A nossa equipa vai contactá-la por WhatsApp para marcar a sua avaliação.</p>
+      <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </section>
+  </main>
+
+  <footer>
+    PÁRIS CLINICS · Rua Tierno Galvan, 10 · Amoreiras, Lisboa<br>
+    <button type="button" class="link" data-open="privacy">Política de privacidade</button> ·
+    <button type="button" class="link" id="cookie-prefs">Preferências de cookies</button>
+  </footer>
+</div>
+
+<div class="cookies" id="cookies" role="dialog" aria-label="Cookies">
+  Usamos cookies da Meta para medir a eficácia dos nossos anúncios. Só são ativados se aceitar.
+  <button type="button" class="link" data-open="privacy">Saber mais</button>
+  <div class="row"><button type="button" id="ck-no">Recusar</button><button type="button" class="ok" id="ck-yes">Aceitar</button></div>
+</div>
+
+<div class="modal" id="privacy" role="dialog" aria-modal="true" aria-labelledby="pv-t">
+  <div class="box">
+    <h3 id="pv-t">Política de privacidade</h3>
+    <h4>Responsável</h4>
+    <p>PÁRIS CLINICS, Rua Tierno Galvan, 10, Torre 3, piso 2, esc. 209, Amoreiras, 1070-274 Lisboa. Contacto: +351 914 684 741.</p>
+    <h4>Que dados recolhemos</h4>
+    <p>Nome, telemóvel, email (opcional) e as respostas deste formulário. Não pedimos informação sobre condições médicas, medicação ou gravidez: isso é tratado apenas na avaliação presencial.</p>
+    <h4>Para quê</h4>
+    <p>Contactá-la por telefone ou WhatsApp para marcar a avaliação que pediu. Base legal: o seu consentimento (artigo 6.º, n.º 1, alínea a) do RGPD).</p>
+    <h4>Quem tem acesso</h4>
+    <p>A equipa da clínica e os parceiros que nos ajudam a gerir os contactos e a alojar este formulário, apenas para esta finalidade.</p>
+    <h4>Durante quanto tempo</h4>
+    <p>Até 12 meses após o último contacto, ou até retirar o consentimento.</p>
+    <h4>Os seus direitos</h4>
+    <p>Pode pedir acesso, correção ou eliminação dos seus dados, limitar ou opor-se ao tratamento e retirar o consentimento a qualquer momento, através do contacto acima. Pode também apresentar reclamação à CNPD (www.cnpd.pt).</p>
+    <h4>Cookies</h4>
+    <p>Só com a sua autorização usamos o pixel da Meta para medir a eficácia dos nossos anúncios. Pode mudar a escolha em "Preferências de cookies", no fim da página.</p>
+    <button type="button" class="btn" data-close>Fechar</button>
+  </div>
+</div>
+
+<div class="debug" id="debug"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ================= CONFIGURAÇÃO ================= */
+  var CONFIG = {
+    pixelId: "2598330923675147",
+    // URL do Apps Script (Implementar > Aplicação Web) que grava na folha de leads
+    endpoint: "",
+    whatsapp: "351914684741"
+  };
+
+  /* Perguntas = página 5 do PDF da InsideOut. "evento" = nome do evento do pixel nesse passo. */
+  var QUESTIONS = [
+    { key: "zona", evento: "Passo1_Zona", title: "Que zona gostaria de tratar?",
+      opts: ["Rosto|flacidez, contorno, qualidade da pele", "Abdómen e cintura", "Braços", "Coxas e glúteos", "Mais do que uma zona"] },
+    { key: "objetivo", evento: "Passo2_Objetivo", title: "O que procura neste momento?",
+      opts: ["Reduzir gordura localizada", "Melhorar a flacidez", "Rejuvenescimento facial", "Ainda não sei, quero uma avaliação"] },
+    { key: "local", evento: "Passo3_Local", title: "Onde vive ou trabalha?",
+      opts: ["Lisboa", "Oeiras", "Cascais / Estoril", "Costa da Caparica / Margem Sul", "Outra zona"] },
+    { key: "experiencia", evento: "Passo4_Experiencia", title: "Já fez tratamentos de estética avançada?",
+      opts: ["Sim, nesta zona", "Sim, noutras zonas", "Não, seria a primeira vez"] },
+    { key: "prazo", evento: "Passo5_Prazo", title: "Quando gostaria de começar?",
+      opts: ["Nas próximas 2 semanas", "Este mês", "Daqui a 1 ou 2 meses", "Ainda estou só a informar-me"] },
+    { key: "investimento", evento: "Passo6_Investimento",
+      title: "Os planos são personalizados e o investimento é definido na avaliação. Está a considerar investir num tratamento premium?",
+      opts: ["Sim, quero conhecer o plano para mim", "Gostaria de saber valores antes da avaliação"] },
+    { key: "horario", evento: "Passo7_Horario", title: "Melhor altura para a contactarmos?",
+      opts: ["Manhã", "Hora de almoço", "Tarde", "Final do dia"] }
+  ];
+  var TOTAL = QUESTIONS.length + 1;          // 7 perguntas + contacto
+  var CONTACT = QUESTIONS.length + 1;        // passo 8
+  var THANKS = QUESTIONS.length + 2;         // passo 9
+
+  /* ================= ESTADO ================= */
+  var params = new URLSearchParams(location.search);
+  var TEST = params.get("teste") === "1";
+  var answers = {};
+  var current = 0;
+  var fired = {};
+  var queue = [];
+  var CK = "paris_ck_v1";
+  var consent = null;
+  try { consent = localStorage.getItem(CK); } catch (e) {}
+  var pixelReady = false;
+  var sent = false;
+
+  var $ = function (s) { return document.querySelector(s); };
+  var debugBox = $("#debug");
+  function dbg(t) {
+    if (!TEST) return;
+    debugBox.classList.add("show");
+    var d = document.createElement("div");
+    d.textContent = new Date().toLocaleTimeString("pt-PT") + " · " + t;
+    debugBox.appendChild(d);
+    if (window.console) console.log("[teste]", t);
+  }
+  if (TEST) dbg("MODO TESTE: pixel desligado, nada vai para a Meta");
+
+  function uid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  }
+
+  /* ================= PIXEL (só depois de aceitar cookies) ================= */
+  function loadPixel() {
+    if (pixelReady || TEST) return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq("init", CONFIG.pixelId);
+    pixelReady = true;
+  }
+  function send(ev) {
+    if (TEST) { dbg((ev.standard ? "track " : "trackCustom ") + ev.name + (ev.params && ev.params.passo ? " (passo " + ev.params.passo + ")" : "")); return; }
+    if (!pixelReady) return;
+    if (ev.standard) window.fbq("track", ev.name, ev.params || {}, { eventID: ev.id });
+    else window.fbq("trackCustom", ev.name, ev.params || {}, { eventID: ev.id });
+  }
+  /* Cada evento dispara 1 vez por visita. Antes da escolha de cookies fica em fila. */
+  function track(name, p, standard, id) {
+    if (fired[name]) return;
+    fired[name] = true;
+    var ev = { name: name, params: p || {}, standard: !!standard, id: id || uid() };
+    if (TEST || consent === "yes") { send(ev); }
+    else if (consent === null) { queue.push(ev); }
+  }
+  function setConsent(v) {
+    consent = v;
+    try { localStorage.setItem(CK, v); } catch (e) {}
+    $("#cookies").classList.remove("show");
+    document.body.classList.remove("has-ck");
+    if (v === "yes") {
+      loadPixel();
+      while (queue.length) send(queue.shift());
+    } else {
+      queue = [];
+      if (pixelReady && window.fbq) window.fbq("consent", "revoke");
+    }
+    dbg("cookies: " + v);
+  }
+  $("#ck-yes").onclick = function () { setConsent("yes"); };
+  $("#ck-no").onclick = function () { setConsent("no"); };
+  function showCk() { $("#cookies").classList.add("show"); document.body.classList.add("has-ck"); }
+  $("#cookie-prefs").onclick = showCk;
+  if (consent === "yes") loadPixel();
+  else if (consent === null) showCk();
+
+  track("PageView", null, true);
+
+  /* ================= PERGUNTAS ================= */
+  var app = $("#app");
+  var contactSec = app.querySelector('[data-step="8"]');
+  QUESTIONS.forEach(function (q, i) {
+    var n = i + 1;
+    var s = document.createElement("section");
+    s.className = "step";
+    s.setAttribute("data-step", n);
+    var h = document.createElement("h2");
+    h.textContent = q.title;
+    s.appendChild(h);
+    var box = document.createElement("div");
+    box.className = "opts";
+    box.setAttribute("role", "radiogroup");
+    box.setAttribute("aria-label", q.title);
+    q.opts.forEach(function (o) {
+      var parts = o.split("|");
+      var label = parts[0];
+      var full = parts[1] ? label + " (" + parts[1] + ")" : label;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", "false");
+      b.innerHTML = '<span class="dot"></span><span></span>';
+      b.lastChild.textContent = label;
+      if (parts[1]) { var sm = document.createElement("small"); sm.textContent = parts[1]; b.lastChild.appendChild(sm); }
+      b.onclick = function () {
+        box.querySelectorAll(".opt").forEach(function (x) { x.classList.remove("sel"); x.setAttribute("aria-checked", "false"); });
+        b.classList.add("sel"); b.setAttribute("aria-checked", "true");
+        answers[q.key] = full;
+        track(q.evento, { passo: n }, false);
+        setTimeout(function () { go(n + 1, true); }, 230);
+      };
+      box.appendChild(b);
+    });
+    s.appendChild(box);
+    app.insertBefore(s, contactSec);
+  });
+
+  /* ================= NAVEGAÇÃO ================= */
+  function go(n, push) {
+    current = n;
+    app.querySelectorAll(".step").forEach(function (s) { s.classList.toggle("on", +s.getAttribute("data-step") === n); });
+    var inFlow = n >= 1 && n <= CONTACT;
+    $("#progress").classList.toggle("show", inFlow);
+    $("#count").classList.toggle("show", inFlow);
+    $("#back").classList.toggle("show", inFlow);
+    $("#bar").style.width = inFlow ? Math.round(((n - 1) / TOTAL) * 100) + "%" : (n === THANKS ? "100%" : "0");
+    $("#count").textContent = inFlow ? (n === CONTACT ? "Último passo" : "Pergunta " + n + " de " + QUESTIONS.length) : "";
+    if (push) { try { history.pushState({ s: n }, "", ""); } catch (e) {} }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (n === CONTACT) track("Passo8_Contacto", { passo: 8 }, false);
+  }
+  try { history.replaceState({ s: 0 }, "", ""); } catch (e) {}
+  window.addEventListener("popstate", function (e) {
+    var s = e.state && typeof e.state.s === "number" ? e.state.s : 0;
+    if (current === THANKS) { try { history.pushState({ s: THANKS }, "", ""); } catch (x) {} return; }
+    go(s, false);
+  });
+  $("#back").onclick = function () { history.back(); };
+  $("#start").onclick = function () { track("FormStart", { passo: 0 }, false); go(1, true); };
+
+  /* ================= CONTACTO + ENVIO ================= */
+  function normPhone(v) {
+    var raw = (v || "").trim();
+    var d = raw.replace(/\D/g, "");
+    if (/^\s*(\+|00)/.test(raw)) {
+      if (raw.trim().indexOf("00") === 0) d = d.slice(2);
+      if (d.indexOf("351") === 0 && d.length === 12) return /^3519\d{8}$/.test(d) ? "+" + d : null;
+      return d.length >= 8 && d.length <= 15 ? "+" + d : null;
+    }
+    if (d.length === 12 && d.indexOf("351") === 0) d = d.slice(3);
+    return /^9[1236]\d{7}$/.test(d) ? "+351" + d : null;
+  }
+  function priority(a) {
+    var hot = (a.prazo === "Nas próximas 2 semanas" || a.prazo === "Este mês") && /^Sim/.test(a.investimento || "");
+    if (hot) return "QUENTE - contactar hoje";
+    if (a.prazo === "Ainda estou só a informar-me") return "FRIO - enviar conteúdo primeiro";
+    return "MORNO";
+  }
+  function setErr(id, on) { $(id).classList.toggle("err", !!on); }
+
+  $("#form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (sent) return;
+    var nome = $("#nome").value.trim().replace(/\s+/g, " ");
+    var tel = normPhone($("#tel").value);
+    var email = $("#email").value.trim();
+    var okEmail = !email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    var ok = $("#ok").checked;
+    setErr("#f-nome", nome.length < 2);
+    setErr("#f-tel", !tel);
+    setErr("#f-email", !okEmail);
+    setErr("#f-ok", !ok);
+    if (nome.length < 2 || !tel || !okEmail || !ok) {
+      var first = document.querySelector(".field.err input, .check.err input");
+      if (first) first.focus();
+      return;
+    }
+    sent = true;
+    $("#send").disabled = true;
+
+    var missing = QUESTIONS.filter(function (q) { return !answers[q.key]; }).length;
+    var leadId = uid();
+    var prio = priority(answers);
+    var payload = {
+      teste: TEST ? "TESTE" : "",
+      prioridade: prio,
+      nome: nome, telemovel: tel, email: email,
+      zona: answers.zona || "", objetivo: answers.objetivo || "", local: answers.local || "",
+      experiencia: answers.experiencia || "", prazo: answers.prazo || "",
+      investimento: answers.investimento || "", horario: answers.horario || "",
+      consentimento: "Aceito ser contactada pela PÁRIS CLINICS por telefone ou WhatsApp sobre a minha avaliação.",
+      consentimento_em: new Date().toISOString(),
+      cookies: consent || "sem escolha",
+      utm_source: params.get("utm_source") || "", utm_medium: params.get("utm_medium") || "",
+      utm_campaign: params.get("utm_campaign") || "", utm_content: params.get("utm_content") || "",
+      utm_term: params.get("utm_term") || "", fbclid: params.get("fbclid") || "",
+      event_id: leadId, pagina: location.href.split("?")[0], respostas_em_falta: missing,
+      navegador: navigator.userAgent.slice(0, 180)
+    };
+
+    if (CONFIG.endpoint) {
+      fetch(CONFIG.endpoint, {
+        method: "POST", mode: "no-cors", keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      }).then(function () { dbg("lead enviado para a folha"); })
+        .catch(function (err) { dbg("ERRO ao gravar: " + err); });
+    } else {
+      dbg("sem endpoint: lead NÃO gravado (só teste)");
+    }
+
+    track("Lead", { content_name: "Avaliação personalizada" }, true, leadId);
+    if (prio.indexOf("QUENTE") === 0) track("LeadQualificado", { passo: 9 }, false);
+
+    var first = nome.split(" ")[0];
+    $("#thx-title").textContent = "Obrigada, " + first + "!";
+    var msg = "Olá! Acabei de pedir a minha avaliação na PÁRIS CLINICS. Sou a " + nome +
+      (answers.objetivo ? ". Procuro: " + answers.objetivo.toLowerCase() : "") +
+      (answers.zona ? " (" + answers.zona.split(" (")[0].toLowerCase() + ")" : "") + ".";
+    $("#wa").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
+    go(THANKS, true);
+  });
+  ["#nome", "#tel", "#email"].forEach(function (id) {
+    $(id).addEventListener("input", function () { $(id).closest(".field").classList.remove("err"); });
+  });
+  $("#ok").addEventListener("change", function () { setErr("#f-ok", false); });
+  $("#wa").addEventListener("click", function () { track("Contact", { content_name: "WhatsApp pós-formulário" }, true); });
+
+  /* ================= MODAL ================= */
+  document.querySelectorAll("[data-open]").forEach(function (b) {
+    b.addEventListener("click", function (e) { e.preventDefault(); $("#" + b.getAttribute("data-open")).classList.add("show"); });
+  });
+  document.querySelectorAll(".modal").forEach(function (m) {
+    m.addEventListener("click", function (e) { if (e.target === m || e.target.hasAttribute("data-close")) m.classList.remove("show"); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") document.querySelectorAll(".modal.show").forEach(function (m) { m.classList.remove("show"); }); });
+})();
+</script>
+</body>
+</html>
